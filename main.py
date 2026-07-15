@@ -20,21 +20,35 @@ from fastapi.staticfiles import StaticFiles
 from config import get_settings
 from database import Base, engine, SessionLocal
 from models import AdminUser, Asset
+from security import hash_password
 from routers import auth, assets, dashboard
 
 settings = get_settings()
 
 
-# ── Lifespan: create tables on startup (dev convenience) ───
+# ── Lifespan: create tables + admin user on startup ───────
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    
-    """
-    On startup:
-      - Create all tables (if they don't exist).
-        In production, use Alembic migrations instead.
-    """
     Base.metadata.create_all(bind=engine)
+
+    db = SessionLocal()
+    try:
+        existing = db.query(AdminUser).filter(
+            AdminUser.username == settings.admin_username
+        ).first()
+        if not existing:
+            admin = AdminUser(
+                username=settings.admin_username,
+                email=settings.admin_email,
+                hashed_password=hash_password(settings.admin_password),
+                is_active=True,
+                is_superuser=True,
+            )
+            db.add(admin)
+            db.commit()
+    finally:
+        db.close()
+
     yield
 
 
