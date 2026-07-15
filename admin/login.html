@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login — DigitalLink Graphics</title>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.0/dist/index.global.js"
+    integrity="sha384-nWTzRTCY/9V4Bo352ehygr1c4cnst4XN6lMR3fipakEQrhVpc0hEM5Dii3Amz0sT"
+    crossorigin="anonymous"
+  ></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; }
+    .form-input {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 0.25rem;
+      padding: 0.75rem 1rem; color: #fff; font-size: 0.875rem;
+      font-family: 'Inter', sans-serif; outline: none; transition: all 0.2s;
+    }
+    .form-input::placeholder { color: #6b7280; }
+    .form-input:focus {
+      border-color: #E31E24; background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 3px rgba(227,30,36,0.1);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body class="min-h-dvh bg-[#0a0a0a] text-white flex items-center justify-center p-4">
+
+  <!-- Background accents -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-1/4 right-0 w-96 h-96 bg-[#E31E24]/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-1/4 left-0 w-72 h-72 bg-[#E31E24]/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-md">
+
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="/" class="inline-flex items-center gap-2 mb-2">
+        <div class="w-10 h-10 bg-[#E31E24] flex items-center justify-center rounded-sm">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="text-2xl font-bold tracking-tight" style="font-family:'Oswald',sans-serif">DIGITAL<span class="text-[#E31E24]">LINK</span></span>
+      </a>
+      <p class="text-gray-500 text-xs uppercase tracking-[0.3em]">Admin Portal</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="bg-[#111315] border border-white/5 rounded-lg p-8 shadow-2xl">
+
+      <h1 class="text-2xl font-bold text-white mb-2" style="font-family:'Oswald',sans-serif">Welcome Back</h1>
+      <p class="text-gray-500 text-sm mb-6">Sign in to manage your design assets.</p>
+
+      <!-- Error message -->
+      <div id="loginError" class="hidden mb-4 bg-red-500/10 border border-red-500/30 rounded-sm px-4 py-3 text-red-400 text-sm shake">
+      </div>
+
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label class="block text-gray-400 text-xs font-medium uppercase tracking-wider mb-2">Username</label>
+          <input type="text" id="username" required class="form-input" placeholder="admin" autocomplete="username">
+        </div>
+        <div>
+          <label class="block text-gray-400 text-xs font-medium uppercase tracking-wider mb-2">Password</label>
+          <div class="relative">
+            <input type="password" id="password" required class="form-input pr-10" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="loginBtn" class="w-full bg-[#E31E24] hover:bg-[#c41a1f] text-white font-bold text-sm tracking-widest uppercase px-6 py-4 rounded-sm transition-colors flex items-center justify-center gap-2">
+          <span id="loginBtnText">Sign In</span>
+          <svg id="loginBtnSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-white/5 text-center">
+        <a href="/" class="text-gray-500 hover:text-[#E31E24] text-xs transition-colors">← Back to website</a>
+      </div>
+    </div>
+
+    <p class="text-center text-gray-600 text-xs mt-6">
+      DigitalLink Graphics CMS v1.0 · Digital Graphics Ltd
+    </p>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (API.isLoggedIn()) {
+      window.location.href = 'dashboard.html';
+    }
+
+    // Toggle password visibility
+    const toggleBtn = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    toggleBtn.addEventListener('click', () => {
+      passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+    });
+
+    // Login form submit
+    const form = document.getElementById('loginForm');
+    const errorBox = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const spinner = document.getElementById('loginBtnSpinner');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+      errorBox.classList.add('shake');
+      setTimeout(() => errorBox.classList.remove('shake'), 300);
+    }
+
+    function setLoading(loading) {
+      loginBtn.disabled = loading;
+      loginBtnText.textContent = loading ? 'Signing in...' : 'Sign In';
+      spinner.classList.toggle('hidden', !loading);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      setLoading(true);
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const result = await API.auth.login(username, password);
+        // Redirect to dashboard on success
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        if (err.type === 'network') {
+          showError('Cannot connect to server. Make sure the backend is running on localhost:8000');
+        } else if (err.status === 401) {
+          showError('Invalid username or password.');
+        } else if (err.status === 403) {
+          showError('Your account has been deactivated. Contact the administrator.');
+        } else {
+          showError(err.message || 'Login failed. Please try again.');
+        }
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>

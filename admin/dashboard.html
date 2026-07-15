@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — DigitalLink Graphics CMS</title>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.0/dist/index.global.js"
+    integrity="sha384-nWTzRTCY/9V4Bo352ehygr1c4cnst4XN6lMR3fipakEQrhVpc0hEM5Dii3Amz0sT"
+    crossorigin="anonymous"
+  ></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="min-h-dvh bg-[#0a0a0a] text-white">
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/5">
+    <div class="flex items-center justify-between h-16 px-4 sm:px-6">
+      <div class="flex items-center gap-3">
+        <!-- Mobile sidebar toggle -->
+        <button id="sidebarToggle" class="lg:hidden p-2 -ml-2 text-gray-400 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="/" class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-[#E31E24] flex items-center justify-center rounded-sm">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="text-lg font-bold hidden sm:inline" style="font-family:'Oswald',sans-serif">DIGITAL<span class="text-[#E31E24]">LINK</span></span>
+        </a>
+        <span class="text-gray-600 text-xs ml-2 hidden md:inline">CMS Dashboard</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="/" target="_blank" class="text-gray-400 hover:text-white text-sm hidden sm:inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          View Site
+        </a>
+        <div class="flex items-center gap-2 pl-3 border-l border-white/10">
+          <div id="adminAvatar" class="w-8 h-8 rounded-full bg-[#E31E24] flex items-center justify-center text-white font-bold text-sm" style="font-family:'Oswald',sans-serif">A</div>
+          <div class="hidden sm:block">
+            <div id="adminName" class="text-white text-sm font-medium">Admin</div>
+            <div id="adminEmail" class="text-gray-500 text-xs">admin@...</div>
+          </div>
+          <button id="logoutBtn" class="ml-2 p-2 text-gray-400 hover:text-[#E31E24]" title="Logout">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar" class="fixed top-16 left-0 bottom-0 w-64 bg-[#111315] border-r border-white/5 z-30 transform -translate-x-full lg:translate-x-0 transition-transform overflow-y-auto">
+    <nav class="p-4 space-y-1">
+      <button class="nav-item active w-full text-left" data-view="overview">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Overview
+      </button>
+      <button class="nav-item w-full text-left" data-view="assets">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        All Assets
+      </button>
+      <button class="nav-item w-full text-left" data-view="upload">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        Upload Asset
+      </button>
+
+      <div class="pt-4 pb-2 px-3 text-gray-600 text-xs uppercase tracking-wider font-bold">Categories</div>
+      <button class="nav-item w-full text-left" data-view="assets" data-category="logos">
+        <span class="w-2 h-2 bg-[#E31E24] rounded-full"></span> Logos
+      </button>
+      <button class="nav-item w-full text-left" data-view="assets" data-category="posters">
+        <span class="w-2 h-2 bg-blue-500 rounded-full"></span> Posters
+      </button>
+      <button class="nav-item w-full text-left" data-view="assets" data-category="signage">
+        <span class="w-2 h-2 bg-green-500 rounded-full"></span> Signage
+      </button>
+      <button class="nav-item w-full text-left" data-view="assets" data-category="banners">
+        <span class="w-2 h-2 bg-yellow-500 rounded-full"></span> Banners
+      </button>
+      <button class="nav-item w-full text-left" data-view="assets" data-category="cards">
+        <span class="w-2 h-2 bg-purple-500 rounded-full"></span> Business Cards
+      </button>
+      <button class="nav-item w-full text-left" data-view="assets" data-category="branding">
+        <span class="w-2 h-2 bg-pink-500 rounded-full"></span> Branding
+      </button>
+
+      <div class="pt-4 pb-2 px-3 text-gray-600 text-xs uppercase tracking-wider font-bold">Account</div>
+      <button class="nav-item w-full text-left" data-view="settings">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Settings
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="lg:ml-64 pt-16 min-h-dvh">
+    <div class="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+
+      <!-- ===== OVERVIEW VIEW ===== -->
+      <div id="view-overview" class="view-section">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-2xl font-bold text-white" style="font-family:'Oswald',sans-serif">Dashboard Overview</h1>
+            <p class="text-gray-500 text-sm mt-1">Welcome back, <span id="welcomeName">Admin</span></p>
+          </div>
+          <button class="btn-primary" onclick="switchView('upload')">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Upload New
+          </button>
+        </div>
+
+        <!-- Stats cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8" id="statsCards">
+          <div class="stat-card">
+            <div class="stat-icon bg-[#E31E24]/10 text-[#E31E24]"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+            <div class="stat-value" id="statTotal">—</div>
+            <div class="stat-label">Total Assets</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-green-500/10 text-green-500"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <div class="stat-value" id="statPublished">—</div>
+            <div class="stat-label">Published</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-yellow-500/10 text-yellow-500"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <div class="stat-value" id="statUnpublished">—</div>
+            <div class="stat-label">Drafts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-blue-500/10 text-blue-500"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+            <div class="stat-value" id="statAdmins">—</div>
+            <div class="stat-label">Admin Users</div>
+          </div>
+        </div>
+
+        <!-- Category breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <div class="dash-card">
+            <h3 class="dash-card-title">Assets by Category</h3>
+            <div id="categoryBreakdown" class="space-y-3 mt-4">
+              <div class="text-gray-500 text-sm">Loading...</div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3 class="dash-card-title">Recent Uploads</h3>
+            <div id="recentUploads" class="space-y-2 mt-4">
+              <div class="text-gray-500 text-sm">Loading...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ASSETS LIST VIEW ===== -->
+      <div id="view-assets" class="view-section hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl font-bold text-white" style="font-family:'Oswald',sans-serif" id="assetsTitle">All Assets</h1>
+            <p class="text-gray-500 text-sm mt-1">Manage your uploaded design assets</p>
+          </div>
+          <button class="btn-primary" onclick="switchView('upload')">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Upload New
+          </button>
+        </div>
+
+        <!-- Filters bar -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <select id="filterCategory" class="form-input sm:w-48">
+            <option value="">All Categories</option>
+            <option value="logos">Logos</option>
+            <option value="posters">Posters</option>
+            <option value="signage">Signage</option>
+            <option value="banners">Banners</option>
+            <option value="cards">Business Cards</option>
+            <option value="branding">Branding</option>
+          </select>
+          <input type="text" id="searchInput" class="form-input flex-1" placeholder="Search by title, description, or tags...">
+          <button class="btn-secondary" onclick="loadAssets()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Refresh
+          </button>
+        </div>
+
+        <!-- Assets table -->
+        <div class="dash-card overflow-hidden">
+          <div class="table-wrapper">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-gray-400 text-xs uppercase tracking-wider">
+                  <th class="text-left p-3 font-medium">Title</th>
+                  <th class="text-left p-3 font-medium hidden md:table-cell">Category</th>
+                  <th class="text-left p-3 font-medium hidden lg:table-cell">Tags</th>
+                  <th class="text-left p-3 font-medium hidden sm:table-cell">Size</th>
+                  <th class="text-left p-3 font-medium hidden lg:table-cell">Uploaded</th>
+                  <th class="text-center p-3 font-medium">Status</th>
+                  <th class="text-right p-3 font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="assetsTableBody">
+                <tr><td colspan="7" class="text-center text-gray-500 py-8">Loading assets...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div id="paginationBar" class="flex items-center justify-between p-4 border-t border-white/5 text-sm">
+            <span id="paginationInfo" class="text-gray-500">—</span>
+            <div class="flex items-center gap-2">
+              <button id="prevPage" class="btn-icon" disabled>‹</button>
+              <span id="pageInfo" class="text-gray-400 px-2">1 / 1</span>
+              <button id="nextPage" class="btn-icon" disabled>›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== UPLOAD VIEW ===== -->
+      <div id="view-upload" class="view-section hidden">
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold text-white" style="font-family:'Oswald',sans-serif">Upload New Asset</h1>
+          <p class="text-gray-500 text-sm mt-1">Add a new design asset to the platform</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- File drop zone -->
+          <div class="lg:col-span-1">
+            <div class="dash-card">
+              <h3 class="dash-card-title mb-4">File</h3>
+              <div id="dropZone" class="drop-zone">
+                <svg class="w-12 h-12 text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                <p class="text-gray-400 text-sm mb-1">Drag & drop or click to browse</p>
+                <p class="text-gray-600 text-xs">PNG, JPG, GIF, WEBP, SVG, PDF, AI, EPS, PSD — max 10MB</p>
+                <input type="file" id="fileInput" class="hidden" accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.pdf,.ai,.eps,.psd">
+              </div>
+              <div id="filePreview" class="hidden mt-4">
+                <div class="flex items-center gap-3 bg-[#0a0a0a] border border-white/10 rounded-sm p-3">
+                  <div class="w-10 h-10 bg-[#E31E24]/10 flex items-center justify-center rounded-sm shrink-0">
+                    <svg class="w-5 h-5 text-[#E31E24]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div id="previewFilename" class="text-white text-sm font-medium truncate">file.png</div>
+                    <div id="previewFilesize" class="text-gray-500 text-xs">0 KB</div>
+                  </div>
+                  <button id="removeFile" class="text-gray-500 hover:text-[#E31E24]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metadata form -->
+          <div class="lg:col-span-2">
+            <div class="dash-card">
+              <h3 class="dash-card-title mb-4">Asset Details</h3>
+              <form id="uploadForm" class="space-y-5">
+                <div>
+                  <label class="form-label">Title *</label>
+                  <input type="text" id="uploadTitle" required class="form-input" placeholder="e.g. Apex Fitness Logo">
+                </div>
+                <div>
+                  <label class="form-label">Category *</label>
+                  <select id="uploadCategory" required class="form-input">
+                    <option value="">Select category...</option>
+                    <option value="logos">Logos</option>
+                    <option value="posters">Posters</option>
+                    <option value="signage">Signage</option>
+                    <option value="banners">Banners</option>
+                    <option value="cards">Business Cards</option>
+                    <option value="branding">Branding</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Description</label>
+                  <textarea id="uploadDescription" rows="3" class="form-input resize-none" placeholder="Brief description of the asset..."></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="form-label">Tags</label>
+                    <input type="text" id="uploadTags" class="form-input" placeholder="fitness, gym, geometric">
+                    <p class="text-gray-600 text-xs mt-1">Comma-separated</p>
+                  </div>
+                  <div>
+                    <label class="form-label">Colors</label>
+                    <input type="text" id="uploadColors" class="form-input" placeholder="#E31E24, #1a1c1c">
+                    <p class="text-gray-600 text-xs mt-1">Comma-separated hex colors</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="uploadPublished" checked class="w-4 h-4 accent-[#E31E24]">
+                    <span class="text-gray-300 text-sm">Publish immediately</span>
+                  </label>
+                </div>
+
+                <div id="uploadError" class="hidden bg-red-500/10 border border-red-500/30 rounded-sm px-4 py-3 text-red-400 text-sm"></div>
+                <div id="uploadSuccess" class="hidden bg-green-500/10 border border-green-500/30 rounded-sm px-4 py-3 text-green-400 text-sm"></div>
+
+                <div class="flex gap-3">
+                  <button type="submit" id="uploadSubmitBtn" class="btn-primary flex-1" disabled>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                    Upload Asset
+                  </button>
+                  <button type="button" class="btn-secondary" onclick="resetUploadForm()">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS VIEW ===== -->
+      <div id="view-settings" class="view-section hidden">
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold text-white" style="font-family:'Oswald',sans-serif">Settings</h1>
+          <p class="text-gray-500 text-sm mt-1">Manage your account</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Profile info -->
+          <div class="dash-card">
+            <h3 class="dash-card-title mb-4">Profile Information</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between py-2 border-b border-white/5">
+                <span class="text-gray-500 text-sm">Username</span>
+                <span id="settingsUsername" class="text-white text-sm font-medium">—</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-white/5">
+                <span class="text-gray-500 text-sm">Email</span>
+                <span id="settingsEmail" class="text-white text-sm font-medium">—</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-white/5">
+                <span class="text-gray-500 text-sm">Role</span>
+                <span id="settingsRole" class="text-white text-sm font-medium">—</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-white/5">
+                <span class="text-gray-500 text-sm">Status</span>
+                <span class="text-green-400 text-sm font-medium">Active</span>
+              </div>
+              <div class="flex justify-between py-2">
+                <span class="text-gray-500 text-sm">Last Login</span>
+                <span id="settingsLastLogin" class="text-white text-sm font-medium">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Change password -->
+          <div class="dash-card">
+            <h3 class="dash-card-title mb-4">Change Password</h3>
+            <form id="passwordForm" class="space-y-4">
+              <div>
+                <label class="form-label">Current Password</label>
+                <input type="password" id="currentPassword" required class="form-input" placeholder="••••••••">
+              </div>
+              <div>
+                <label class="form-label">New Password</label>
+                <input type="password" id="newPassword" required class="form-input" placeholder="At least 8 characters">
+              </div>
+              <div>
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmPassword" required class="form-input" placeholder="Repeat new password">
+              </div>
+              <div id="passwordError" class="hidden bg-red-500/10 border border-red-500/30 rounded-sm px-4 py-3 text-red-400 text-sm"></div>
+              <div id="passwordSuccess" class="hidden bg-green-500/10 border border-green-500/30 rounded-sm px-4 py-3 text-green-400 text-sm"></div>
+              <button type="submit" class="btn-primary w-full">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============ EDIT ASSET MODAL ============ -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70" onclick="closeEditModal()"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="bg-[#111315] border border-white/10 rounded-lg w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between p-5 border-b border-white/10">
+          <h3 class="text-lg font-bold text-white" style="font-family:'Oswald',sans-serif">Edit Asset</h3>
+          <button onclick="closeEditModal()" class="text-gray-500 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <form id="editForm" class="p-5 space-y-4">
+          <input type="hidden" id="editId">
+          <div>
+            <label class="form-label">Title</label>
+            <input type="text" id="editTitle" required class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Category</label>
+            <select id="editCategory" class="form-input">
+              <option value="logos">Logos</option>
+              <option value="posters">Posters</option>
+              <option value="signage">Signage</option>
+              <option value="banners">Banners</option>
+              <option value="cards">Business Cards</option>
+              <option value="branding">Branding</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Description</label>
+            <textarea id="editDescription" rows="3" class="form-input resize-none"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="form-label">Tags</label>
+              <input type="text" id="editTags" class="form-input">
+            </div>
+            <div>
+              <label class="form-label">Colors</label>
+              <input type="text" id="editColors" class="form-input">
+            </div>
+          </div>
+          <div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="editPublished" class="w-4 h-4 accent-[#E31E24]">
+              <span class="text-gray-300 text-sm">Published</span>
+            </label>
+          </div>
+          <div id="editError" class="hidden bg-red-500/10 border border-red-500/30 rounded-sm px-4 py-3 text-red-400 text-sm"></div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="btn-primary flex-1">Save Changes</button>
+            <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST NOTIFICATIONS ============ -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] space-y-2"></div>
+
+  <script src="api.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

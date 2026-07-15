@@ -1,0 +1,35 @@
+/* ============================================
+   DigitalLink Graphics — Public site additions
+   Small overrides for the admin link and
+   API-connected portfolio images
+   ============================================ */
+
+/* Admin link in header */
+.admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #9ca3af;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.admin-link:hover {
+  color: #E31E24;
+}
+
+/* Portfolio image rendering (from API uploads) */
+.portfolio-thumb-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Loading state for portfolio */
+.portfolio-loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+}

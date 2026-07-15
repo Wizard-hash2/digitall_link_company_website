@@ -1,0 +1,391 @@
+/* ============================================
+   DigitalLink Graphics — Graphic Design & Printing Studio
+   Custom styles complementing Tailwind
+   ============================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+img, video, svg { max-width: 100%; height: auto; }
+
+/* ===== Typography ===== */
+h1, h2, h3, h4 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* ===== Header scroll state ===== */
+#header.scrolled {
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+/* ===== Mobile Menu ===== */
+#mobileMenu {
+  transition: translate 0.3s ease;
+}
+#mobileMenu.open {
+  translate: 0;
+  transform: none;
+}
+
+#hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+#hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+#hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ===== Filter Buttons ===== */
+.filter-btn {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,0.3);
+}
+
+.filter-btn.active {
+  color: #fff;
+  background: #E31E24;
+  border-color: #E31E24;
+}
+
+/* ===== Portfolio Items ===== */
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #111315;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.portfolio-item:hover {
+  border-color: rgba(227,30,36,0.4);
+  transform: translateY(-2px);
+}
+
+.portfolio-item.hidden-item {
+  display: none;
+}
+
+.portfolio-thumb {
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-thumb-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.5) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+.portfolio-info {
+  padding: 1rem 1.25rem;
+}
+
+.portfolio-info h4 {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  font-family: 'Oswald', sans-serif;
+}
+
+.portfolio-info p {
+  color: #9ca3af;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.portfolio-tag {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(227,30,36,0.9);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.25rem;
+  z-index: 2;
+}
+
+/* ===== Portfolio Horizontal Scroll ===== */
+.portfolio-scroll {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #E31E24 #111315;
+}
+
+.portfolio-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.portfolio-scroll::-webkit-scrollbar-track {
+  background: #111315;
+  border-radius: 3px;
+}
+.portfolio-scroll::-webkit-scrollbar-thumb {
+  background: #E31E24;
+  border-radius: 3px;
+}
+
+.portfolio-scroll .portfolio-item {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .portfolio-scroll .portfolio-item {
+    flex: 0 0 350px;
+  }
+}
+
+/* ===== Form Inputs ===== */
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: #6b7280;
+}
+
+.form-input:focus {
+  border-color: #E31E24;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 3px rgba(227,30,36,0.1);
+}
+
+.form-input option {
+  background: #111315;
+  color: #fff;
+}
+
+/* ===== Testimonials ===== */
+.testimonial-card {
+  background: #111315;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 0.5rem;
+  padding: 1.75rem;
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(227,30,36,0.3);
+  transform: translateY(-2px);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 1rem;
+}
+
+.testimonial-stars svg {
+  width: 1rem;
+  height: 1rem;
+  color: #E31E24;
+}
+
+.testimonial-text {
+  color: #d1d5db;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testimonial-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E31E24, #8a1519);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-family: 'Oswald', sans-serif;
+  flex-shrink: 0;
+}
+
+.testimonial-name {
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.testimonial-role {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+/* ===== FAQ Accordion ===== */
+.faq-item {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: #E31E24;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq-question h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1c1c;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.faq-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E31E24;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0 1.5rem;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding-bottom: 1.25rem;
+}
+
+.faq-answer p {
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E31E24;
+}
+
+/* ===== Smooth scroll ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portfolio-item {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* ===== Responsive table wrapper ===== */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== Card grid ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 0.75rem;
+}
