@@ -30,6 +30,17 @@ settings = get_settings()
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "uploads")
 UPLOAD_DIR = os.path.abspath(UPLOAD_DIR)
 
+# Configure Cloudinary if credentials are set
+if settings.cloudinary_configured:
+    import cloudinary
+    import cloudinary.uploader
+    cloudinary.config(
+        cloud_name=settings.cloudinary_cloud_name,
+        api_key=settings.cloudinary_api_key,
+        api_secret=settings.cloudinary_api_secret,
+        secure=True,
+    )
+
 oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
 
 
@@ -60,39 +71,52 @@ def _validate_file_size(file: UploadFile) -> None:
 
 def _save_upload(file: UploadFile, ext: str) -> tuple[str, int, Optional[str]]:
     """
-    Save an uploaded file to disk with a unique filename.
-    Returns (stored_filename, file_size_bytes, mime_type).
+    Save an uploaded file to disk (or Cloudinary if configured).
+    Returns (stored_filename_or_url, file_size_bytes, mime_type).
     """
-    # Generate unique filename: uuid + extension
+    # Read the full file content for both local and Cloudinary paths
+    max_bytes = settings.max_upload_size_bytes
+    content = file.file.read()
+    if len(content) > max_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail=f"File exceeds maximum size of {settings.max_upload_size_mb} MB",
+        )
+    file_size = len(content)
+
+    # Upload to Cloudinary if configured
+    if settings.cloudinary_configured:
+        import io
+        result = cloudinary.uploader.upload(
+            io.BytesIO(content),
+            folder="digitallink_assets/",
+            resource_type="auto",
+        )
+        return result["secure_url"], file_size, result.get("format", ext)
+
+    # Fallback: save to local disk
     stored_filename = f"{uuid.uuid4().hex}.{ext}"
     file_path = os.path.join(UPLOAD_DIR, stored_filename)
-
-    # Read in chunks to enforce size limit and save
-    max_bytes = settings.max_upload_size_bytes
-    total_size = 0
-    chunk_size = 64 * 1024  # 64 KB
-
     with open(file_path, "wb") as f:
-        while True:
-            chunk = file.file.read(chunk_size)
-            if not chunk:
-                break
-            total_size += len(chunk)
-            if total_size > max_bytes:
-                f.close()
-                os.remove(file_path)
-                raise HTTPException(
-                    status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-                    detail=f"File exceeds maximum size of {settings.max_upload_size_mb} MB",
-                )
-            f.write(chunk)
-
-    mime_type = file.content_type
-    return stored_filename, total_size, mime_type
+        f.write(content)
+    return stored_filename, file_size, file.mime_type
 
 
 def _delete_file(filename: str) -> None:
-    """Remove a file from the uploads directory if it exists."""
+    """Remove a file from disk or Cloudinary if it exists."""
+    # If it's a Cloudinary URL, delete from Cloudinary
+    if filename.startswith("http") and settings.cloudinary_configured:
+        try:
+            # Extract public_id from Cloudinary URL
+            # URL format: https://res.cloudinary.com/{cloud}/image/upload/v1234/digitallink_assets/xxx.ext
+            parts = filename.split("/digitallink_assets/")
+            if len(parts) > 1:
+                public_id = "digitallink_assets/" + parts[1].split(".")[0]
+                cloudinary.uploader.destroy(public_id)
+        except Exception:
+            pass  # Best effort
+        return
+    # Fallback: delete from local disk
     path = os.path.join(UPLOAD_DIR, filename)
     if os.path.exists(path):
         os.remove(path)
@@ -344,6 +368,11 @@ def download_asset_file(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Asset with ID {asset_id} not found",
         )
+
+    # If stored as a Cloudinary URL, redirect to it
+    if asset.filename.startswith("http"):
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(url=asset.filename)
 
     file_path = os.path.join(UPLOAD_DIR, asset.filename)
     if not os.path.exists(file_path):

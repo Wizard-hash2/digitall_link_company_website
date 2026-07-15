@@ -33,6 +33,15 @@ class Settings(BaseSettings):
     admin_email: str = "admin@digitallink.graphics"
     admin_password: str = "2025"
 
+    # Cloudinary (image hosting)
+    cloudinary_cloud_name: str = ""
+    cloudinary_api_key: str = ""
+    cloudinary_api_secret: str = ""
+
+    @property
+    def cloudinary_configured(self) -> bool:
+        return bool(self.cloudinary_cloud_name and self.cloudinary_api_key and self.cloudinary_api_secret)
+
     @property
     def allowed_extensions_set(self) -> set[str]:
         return {ext.strip().lower() for ext in self.allowed_extensions.split(",")}

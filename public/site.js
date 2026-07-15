@@ -98,7 +98,9 @@ function renderPortfolio(items) {
     const color2 = colors[1] || '#1a1c1c';
 
     // If the asset has a file URL from the API, show the image
-    const imageUrl = item.filename ? `${API.BASE_URL.replace('/api', '')}/uploads/${item.filename}` : null;
+    const imageUrl = item.filename
+      ? (item.filename.startsWith('http') ? item.filename : `${API.BASE_URL.replace('/api', '')}/uploads/${item.filename}`)
+      : null;
     const thumbContent = imageUrl
       ? `<img src="${imageUrl}" alt="${escapeHtml(title)}" class="w-full h-full object-cover" loading="lazy">`
       : `<svg class="w-12 h-12" style="color:${color1}55" fill="none" stroke="currentColor" viewBox="0 0 24 24">
